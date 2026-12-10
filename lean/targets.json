@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081627-CCCC-FeldmanBalancedZigzagChoicesConjecture93",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $t\\ge 2$, let $a(t)$ be the number of balanced zigzag choice functions defined below. Feldman’s Conjecture 9.3 gives the following recurrences, with the initial value from the paper.\n\n$$\n\\begin{aligned}\na(2)&=4,\\\\\na(2r)&=4a(2r-1) && (r\\in\\mathbb{N},\\ r\\ge 2),\\\\\n(2r)a(2r+1)&=6(2r-1)a(2r) && (r\\in\\mathbb{N},\\ r\\ge 1).\n\\end{aligned}\n$$",
+          "title": "Feldman’s Conjecture 9.3 on balanced zigzag choices",
+          "value": "The recurrences determine the exact balanced zigzag count at each admissible temperament and yield the limiting growth factor of Conjecture 9.2."
+        },
+        "zh": {
+          "statement": "对每个整数 $t\\ge 2$，记 $a(t)$ 为下文定义的平衡锯齿形选择函数的数量。Feldman 猜想 9.3 给出以下递推式，初值取自原文。\n\n$$\n\\begin{aligned}\na(2)&=4,\\\\\na(2r)&=4a(2r-1) && (r\\in\\mathbb{N},\\ r\\ge 2),\\\\\n(2r)a(2r+1)&=6(2r-1)a(2r) && (r\\in\\mathbb{N},\\ r\\ge 1).\n\\end{aligned}\n$$",
+          "title": "Feldman 猜想 9.3（平衡锯齿形选择函数的计数）",
+          "value": "这些递推式确定每个适用等分律下的平衡锯齿形选择函数数量，并给出猜想 9.2 所述的极限增长倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Victor Feldman"
+        ],
+        "locator": "arXiv:2609.26114v1. §9, Conjecture 9.3, p. 16. The recurrences and the initial value a(2) = 4 are in the same paragraph. The six forms are in §5, Equation (2), p. 9. The zigzag labels at k = 2 and the balance condition are in §5, p. 10, immediately before and in Definition 5.1. §13, Open Problem 13.1, p. 20, asks for a proof.",
+        "path": "README.md",
+        "prior_credit": "Feldman gives the six forms in Equation (2), defines balance in Definition 5.1, and reports the counts for t = 2 through 12 with Conjecture 9.3.",
+        "revision": "8a701e42b35602b4dc3b84b984651704b623e35a",
+        "sha256": "2516e837f8e971a0cb27790672e36210b5d7ecf0da8ad0f289db7a833c674e95"
+      },
+      "state": "preparing",
+      "target_digest": "3057833a166bf00a44982c6c52c97a899ba7fda7f204567d0a750a3c552b9546"
+    }
+  }
 }
