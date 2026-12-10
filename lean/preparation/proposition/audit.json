@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At t = 2 the three indices give k = 2, 3 and 4, with both class bounds included.",
+      "clause": "temperament-and-classes",
+      "conclusion": "Each function supplies one form label for each of the n−3 classes from k = 2 through k = n−2.",
+      "definitions": "The index i maps to k = i.val + 2, giving the transposition classes of {0,1,k} at modulus 3*t.",
+      "dependencies": "The choice subtype uses Fin, a function type and decidable label equality. Residue arithmetic enters via ZMod.",
+      "hypotheses": "The standing n ≥ 6 and the paper substitution n = 3*t give t ≥ 2 for every evaluated count.",
+      "nonvacuity": "The index set has at least three elements in the stated range and the label alphabet is finite and inhabited.",
+      "quantifiers": "For each admissible t the function assigns exactly one label at each class index i in Fin (3*t−3).",
+      "scope_and_credit": "The class setup is Feldman’s §4 and Definition 5.1. The admissible modulus specialization comes from §9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 2 the I and VI entries are (1,1) and (−1,−1), the scalar loops singled out in the source.",
+      "clause": "directed-forms",
+      "conclusion": "The six ordered entries preserve the signs and order of Equation (2), including VI with tail 1−k and head −1.",
+      "definitions": "Each ordered pair gives tail then head. The list entries use ZMod n so the negative signs denote residue negation.",
+      "dependencies": "The pair definition depends on ZMod arithmetic, the Fin index and the six-entry list in the target.",
+      "hypotheses": "The class bounds give 2 ≤ k ≤ n−2. Consequently k, k−1 and their negatives represent nonzero steps.",
+      "nonvacuity": "All six labels index a pair at every k. Fin 6 represents the label itself even if two endpoint expressions agree.",
+      "quantifiers": "At each admissible k, f ranges over the six positions of the explicit list, corresponding to I through VI.",
+      "scope_and_credit": "Feldman’s Equation (2) gives the ordered step pairs. Interpreting them as edges follows the opening of p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the smallest admissible t, the zero index exists and its allowed pair values are (2,−1), (−1,2), (1,−2), (−2,1) modulo 6.",
+      "clause": "chromatic-labels",
+      "conclusion": "The target permits II, III, IV and V at k = 2. Each other class can use all six positions.",
+      "definitions": "The allowed Fin 6 indices are 1, 2, 3 and 4, with the Roman labels II, III, IV and V.",
+      "dependencies": "The implication uses the index translation i.val + 2. Each permitted tag is a literal Fin 6 value.",
+      "hypotheses": "The condition is membership among the four specified labels and applies at the chromatic class.",
+      "nonvacuity": "Four distinct permitted labels exist at k = 2, so the chromatic condition admits actual assignments.",
+      "quantifiers": "The implication in the choice subtype restricts each index whose value is zero, exactly the class k = 2.",
+      "scope_and_credit": "The first paragraph of p. 10 specifies these four zigzag contours. The allowed-label definition implements that list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an unused vertex both degree counts vanish. A loop at a tested vertex contributes once to each degree.",
+      "clause": "vertex-balance",
+      "conclusion": "A zero signed sum at each specified vertex is equivalent to equality of outgoing and incoming multiplicities.",
+      "definitions": "A chosen first endpoint contributes +1 and a second endpoint contributes −1 to the same integer sum.",
+      "dependencies": "The big-operator sum takes values in Int, so surplus incoming edges give a negative imbalance.",
+      "hypotheses": "A form contributes one directed edge determined by its retained label. Balance is the global predicate for this count.",
+      "nonvacuity": "The graph has n−3 chosen edges for each admissible modulus. The degree equality is a condition on those actual edges.",
+      "quantifiers": "The imbalance sums over every choice index. The balance predicate tests every nonzero v in the residue group.",
+      "scope_and_credit": "Definition 5.1 distinguishes balance, closure and weak connectivity. The signed degree encoding formalizes its balance clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 2 the count uses modulus 6. At every modulus the carrier retains the class-indexed labels before filtering.",
+      "clause": "balanced-count",
+      "conclusion": "The cardinality counts all and only balanced assignments of form labels, with each assignment counted once.",
+      "definitions": "FeldmanZigzagBalanced tests zero integer imbalance at every nonzero residue. The filter cardinal is a natural number.",
+      "dependencies": "Finset.univ enumerates the finite subtype and Classical.propDecidable supplies the balance test for the filter.",
+      "hypotheses": "Evaluated counts have t ≥ 2. The filter uses precisely the balance predicate on the pre-existing chromatic subtype.",
+      "nonvacuity": "The finite carrier arises from a finite domain and six-element codomain. The paper reports four balanced choices at t = 2.",
+      "quantifiers": "For each t used by the target the filter tests all labelled choice functions with the chromatic restriction.",
+      "scope_and_credit": "This is the count named a(t) in §9. The theorem’s hypotheses concern balanced plans and leave the separate cycle census to §13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This conjunct treats t = 2 directly. The even recurrence first applies at r = 2 and t = 4.",
+      "clause": "initial-value",
+      "conclusion": "The target asserts the natural-number equality a(2) = 4 as the initial value for the recurrences.",
+      "definitions": "The value is the cardinality of balanced labelled choices at n = 6 with a zigzag chromatic class.",
+      "dependencies": "The obligation uses the finite filtered cardinal at the literal parameter 2 and a numeral in Nat.",
+      "hypotheses": "The only assumptions are those already built into the choice and balance definitions for t = 2.",
+      "nonvacuity": "The first entry of Feldman’s list reports four actual objects at t = 2 and makes the starting count positive.",
+      "quantifiers": "The first conjunct is a fixed evaluation at t = 2, the first index in the computed sequence.",
+      "scope_and_credit": "The value 4 is a computed entry next to Conjecture 9.3 on p. 16. The two recurrences are the conjectured laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 2 the recurrence compares a(4) with a(3). At r = 1 the right-hand index would be outside the domain.",
+      "clause": "even-recurrence",
+      "conclusion": "The left side is the count at even 2r. The right side is four times the count at the preceding odd index 2r−1.",
+      "definitions": "Both occurrences of the count use the same set of labelled choices with the balance-only filter.",
+      "dependencies": "The expression uses multiplication and subtraction in Nat applied to the common integer-valued counting function.",
+      "hypotheses": "The lower bound puts 2r and 2r−1 in the stated domain t ≥ 2 and gives ordinary subtraction in Nat.",
+      "nonvacuity": "The first admissible case is r = 2 and the displayed data give a(4) = 48 and a(3) = 12.",
+      "quantifiers": "The recurrence universally quantifies a natural r and asserts the equality for every r ≥ 2.",
+      "scope_and_credit": "The first law on p. 16 is the even recurrence. Open Problem 13.1 explicitly asks for its proof within Conjecture 9.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 1 the denominators are defined and the equation specializes to 2 a(3) = 6 a(2).",
+      "clause": "odd-recurrence",
+      "conclusion": "Multiplying the source equality by 2r gives the Lean equality with coefficient 6(2r−1) on a(2r).",
+      "definitions": "The counts at 2r+1 and 2r both use the same finite choice function and balance definitions.",
+      "dependencies": "Because 2r is positive, cross-multiplication preserves the ratio equation and expresses it using natural multiplication.",
+      "hypotheses": "The guard r ≥ 1 puts both arguments in t ≥ 2 and ensures the paper’s denominator 2r is positive.",
+      "nonvacuity": "The first admissible case r = 1 gives counts a(2) = 4 and a(3) = 12, as listed in the paper.",
+      "quantifiers": "The recurrence universally quantifies a natural r and applies at every r ≥ 1.",
+      "scope_and_credit": "The second law on p. 16 is the odd recurrence. The growth limit discussed next is Conjecture 9.2 and has its own coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b18186ec78af2ccb3c358019c64c444681add5c350bd43bd9c13a64f089a2e95",
+  "repository": "lean4human/L4H-20261210-081627-CCCC-FeldmanBalancedZigzagChoicesConjecture93",
+  "reviewer_operation": "site-review-ksM08C8ms4hHU2aSAB_0mfs0NmVZExGz5eQugJoi8X4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions account for the entire recurrence conjecture on p. 16. They copy the initial value from the adjacent computed sequence and use the same labelled choices, zigzag condition and degree balance as §§4–5. The exact Lean conjunction has the initial equality and both parity laws across their full domains. Open Problem 13.1 repeats the proof request and also records the separate limit and cycle census questions.",
+  "source_digest": "2516e837f8e971a0cb27790672e36210b5d7ecf0da8ad0f289db7a833c674e95",
+  "target_id": "proposition"
+}
