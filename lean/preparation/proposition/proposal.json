@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Set $n=3t$ and work in $\\mathbb{Z}/n\\mathbb{Z}$. For each integer $k$ with $2\\le k\\le n-2$, choose one of the six labelled forms of the transposition class of $\\{0,1,k\\}$.",
+      "id": "temperament-and-classes",
+      "lean_fragment": "def FeldmanZigzagChoices (t : Nat) :=\n  {choose : Fin (3 * t - 3) → FeldmanZigzagForm //\n    ∀ i, i.val = 0 → feldmanZigzagAllowedAtTwo (choose i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\n\\mathrm{I}&=(1,k-1), &\\mathrm{II}&=(k,1-k), &\\mathrm{III}&=(-1,k),\\\\\n\\mathrm{IV}&=(k-1,-k), &\\mathrm{V}&=(-k,1), &\\mathrm{VI}&=(1-k,-1).\n\\end{aligned}",
+      "id": "directed-forms",
+      "lean_fragment": "def feldmanZigzagFormPair (n k : Nat) (f : FeldmanZigzagForm) : ZMod n × ZMod n :=\n  [((1 : ZMod n), (k : ZMod n) - 1),\n    ((k : ZMod n), 1 - (k : ZMod n)),\n    (-1, (k : ZMod n)),\n    ((k : ZMod n) - 1, -(k : ZMod n)),\n    (-(k : ZMod n), 1),\n    (1 - (k : ZMod n), -1)].get f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $k=2$ the zigzag forms are precisely II, III, IV and V.",
+      "id": "chromatic-labels",
+      "lean_fragment": "def feldmanZigzagAllowedAtTwo (f : FeldmanZigzagForm) : Prop :=\n  f = feldmanZigzagII ∨ f = feldmanZigzagIII ∨ f = feldmanZigzagIV ∨ f = feldmanZigzagV",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The balance condition requires that at every nonzero residue the number of outgoing chosen edges equals the number of incoming chosen edges. Balance is the sole global condition on the choices.",
+      "id": "vertex-balance",
+      "lean_fragment": "def feldmanZigzagImbalance {t : Nat} (c : FeldmanZigzagChoices t) (v : ZMod (3 * t)) : Int :=\n  ∑ i,\n    let e := feldmanZigzagFormPair (3 * t) (feldmanZigzagClassIndex i) (c.1 i)\n    (if e.1 = v then 1 else 0) - (if e.2 = v then 1 else 0)\n\ndef FeldmanZigzagBalanced {t : Nat} (c : FeldmanZigzagChoices t) : Prop :=\n  ∀ v : ZMod (3 * t), v ≠ 0 → feldmanZigzagImbalance c v = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $t\\ge 2$, let $a(t)$ be the number of balanced zigzag choice functions defined below.",
+      "id": "balanced-count",
+      "lean_fragment": "noncomputable def feldmanZigzagCount (t : Nat) : Nat := by\n  classical\n  exact ((Finset.univ : Finset (FeldmanZigzagChoices t)).filter\n    fun c => FeldmanZigzagBalanced c).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2)&=4,\\\\",
+      "id": "initial-value",
+      "lean_fragment": "feldmanZigzagCount 2 = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2r)&=4a(2r-1) && (r\\in\\mathbb{N},\\ r\\ge 2),\\\\",
+      "id": "even-recurrence",
+      "lean_fragment": "∀ r : Nat, 2 ≤ r → feldmanZigzagCount (2 * r) = 4 * feldmanZigzagCount (2 * r - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(2r)a(2r+1)&=6(2r-1)a(2r) && (r\\in\\mathbb{N},\\ r\\ge 1).",
+      "id": "odd-recurrence",
+      "lean_fragment": "∀ r : Nat, 1 ≤ r → (2 * r) * feldmanZigzagCount (2 * r + 1) =\n      6 * (2 * r - 1) * feldmanZigzagCount (2 * r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8a701e42b35602b4dc3b84b984651704b623e35a",
+  "reading": {
+    "en": {
+      "contribution": "The proposition counts finite labelled choices, records the initial value from the paper and states both exact parity recurrences at every admissible index.",
+      "credit": "David Victor Feldman formulated Conjecture 9.3 and reported the initial values. TrureTuring contributors supplied the all-parameter Lean proof at the cited fixed revision.",
+      "motivation": "Feldman asks for exact recurrences for the number of balanced choices with a zigzag chromatic trichord. The growth limit from Conjecture 9.2 is motivated by this count.",
+      "statement": "For each integer $t\\ge 2$, let $a(t)$ be the number of balanced zigzag choice functions defined below. Feldman’s Conjecture 9.3 gives the following recurrences, with the initial value from the paper.\n\n$$\n\\begin{aligned}\na(2)&=4,\\\\\na(2r)&=4a(2r-1) && (r\\in\\mathbb{N},\\ r\\ge 2),\\\\\n(2r)a(2r+1)&=6(2r-1)a(2r) && (r\\in\\mathbb{N},\\ r\\ge 1).\n\\end{aligned}\n$$",
+      "title": "Feldman’s Conjecture 9.3 on balanced zigzag choices"
+    },
+    "zh": {
+      "contribution": "冻结命题用有限类型保留每个三音组所选的标签，以度数平衡筛选选择函数，并陈述原文给出的初值及两个奇偶递推式。",
+      "credit": "David Victor Feldman 提出猜想 9.3 并报告了初始计数。TrureTuring 贡献者在所引固定提交中给出覆盖全部参数的 Lean 证明。",
+      "motivation": "Feldman 研究半音三音组作锯齿形呈现时，满足度数平衡的带标签选择函数共有多少，并据此提出增长倍数的问题。",
+      "statement": "对每个整数 $t\\ge 2$，记 $a(t)$ 为下文定义的平衡锯齿形选择函数的数量。Feldman 猜想 9.3 给出以下递推式，初值取自原文。\n\n$$\n\\begin{aligned}\na(2)&=4,\\\\\na(2r)&=4a(2r-1) && (r\\in\\mathbb{N},\\ r\\ge 2),\\\\\n(2r)a(2r+1)&=6(2r-1)a(2r) && (r\\in\\mathbb{N},\\ r\\ge 1).\n\\end{aligned}\n$$",
+      "title": "Feldman 猜想 9.3（平衡锯齿形选择函数的计数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081627-CCCC-FeldmanBalancedZigzagChoicesConjecture93",
+  "review_scope": {
+    "boundary_cases": "The initial value handles t = 2 separately. The even recurrence starts at r = 2 and compares t = 4 and t = 3. The odd recurrence starts at r = 1 and compares t = 3 and t = 2.",
+    "correspondence": {
+      "conclusion": "The three conjuncts give the computed initial value and both conjectured equalities. The odd equality uses cross-multiplication by the positive factor 2r.",
+      "correspondence": "The same finite labelled count appears at each argument. The bounds r ≥ 2 in the even law and r ≥ 1 in the odd law are precisely the bounds keeping both arguments in t ≥ 2.",
+      "definitions": "Equation (2) supplies the six labelled ordered pairs, the top of p. 10 selects II through V at k = 2, and Definition 5.1 supplies degree balance. The Lean cardinal filters the corresponding finite labelled function space.",
+      "hypotheses": "The setting is n = 3t ≥ 6 and one label at every k from 2 through n−2. The chromatic class uses II, III, IV or V and the filter requires degree equality at every nonzero residue.",
+      "reviewer": "site-review-ksM08C8ms4hHU2aSAB_0mfs0NmVZExGz5eQugJoi8X4",
+      "scope": "The proposition covers the balance-only recurrence task from Open Problem 13.1. Feldman states the 9.2 limit as a consequence and also asks for a separate closed-form census of labelled scalar and zigzag cycles.",
+      "source_statement": "Feldman’s Conjecture 9.3 on p. 16 states the even and odd recurrences for the balanced zigzag choice count with t = n/3. The adjacent data give a(2) = 4 and Open Problem 13.1 requests a proof."
+    },
+    "dependencies": "The target uses Mathlib for finite types, finset sums and residue arithmetic. The pinned TrureTuring theorem provides a separately attributable proof of the complete target.",
+    "domains": "The temperament and recurrence indices use Nat within the source’s admissible integer ranges, the edge endpoints use ZMod (3*t), and the imbalance sum takes values in Int.",
+    "nonvacuity": "At t = 2 the class index set has three elements, the four chromatic labels are admissible and the paper gives a positive initial count. Both recurrence guards admit their first stated indices.",
+    "preparer": "site-publication-8a701e42b35602b4dc3b84b984651704b623e35a",
+    "reviewer": "site-review-ksM08C8ms4hHU2aSAB_0mfs0NmVZExGz5eQugJoi8X4",
+    "source_sha256": "2516e837f8e971a0cb27790672e36210b5d7ecf0da8ad0f289db7a833c674e95",
+    "target_digest": "3057833a166bf00a44982c6c52c97a899ba7fda7f204567d0a750a3c552b9546"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Victor Feldman"
+    ],
+    "locator": "arXiv:2609.26114v1. §9, Conjecture 9.3, p. 16. The recurrences and the initial value a(2) = 4 are in the same paragraph. The six forms are in §5, Equation (2), p. 9. The zigzag labels at k = 2 and the balance condition are in §5, p. 10, immediately before and in Definition 5.1. §13, Open Problem 13.1, p. 20, asks for a proof.",
+    "path": "README.md",
+    "prior_credit": "Feldman gives the six forms in Equation (2), defines balance in Definition 5.1, and reports the counts for t = 2 through 12 with Conjecture 9.3.",
+    "revision": "8a701e42b35602b4dc3b84b984651704b623e35a",
+    "sha256": "2516e837f8e971a0cb27790672e36210b5d7ecf0da8ad0f289db7a833c674e95"
+  },
+  "source_digest": "2516e837f8e971a0cb27790672e36210b5d7ecf0da8ad0f289db7a833c674e95",
+  "sources": {
+    "README.md": {
+      "sha256": "2516e837f8e971a0cb27790672e36210b5d7ecf0da8ad0f289db7a833c674e95"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Sets\nimport Mathlib.Data.ZMod.Basic\n\nopen scoped BigOperators\n\nabbrev FeldmanZigzagForm := Fin 6\n\ndef feldmanZigzagII : FeldmanZigzagForm := 1\ndef feldmanZigzagIII : FeldmanZigzagForm := 2\ndef feldmanZigzagIV : FeldmanZigzagForm := 3\ndef feldmanZigzagV : FeldmanZigzagForm := 4\n\n/-- The six ordered pairs in the order I through VI in Equation (2). -/\ndef feldmanZigzagFormPair (n k : Nat) (f : FeldmanZigzagForm) : ZMod n × ZMod n :=\n  [((1 : ZMod n), (k : ZMod n) - 1),\n    ((k : ZMod n), 1 - (k : ZMod n)),\n    (-1, (k : ZMod n)),\n    ((k : ZMod n) - 1, -(k : ZMod n)),\n    (-(k : ZMod n), 1),\n    (1 - (k : ZMod n), -1)].get f\n\ndef feldmanZigzagAllowedAtTwo (f : FeldmanZigzagForm) : Prop :=\n  f = feldmanZigzagII ∨ f = feldmanZigzagIII ∨ f = feldmanZigzagIV ∨ f = feldmanZigzagV\n\ninstance (f : FeldmanZigzagForm) : Decidable (feldmanZigzagAllowedAtTwo f) := by\n  simp only [feldmanZigzagAllowedAtTwo]\n  infer_instance\n\n/-- Index i represents class i + 2. Each choice retains its form label. -/\ndef FeldmanZigzagChoices (t : Nat) :=\n  {choose : Fin (3 * t - 3) → FeldmanZigzagForm //\n    ∀ i, i.val = 0 → feldmanZigzagAllowedAtTwo (choose i)}\n\nnoncomputable instance (t : Nat) : Fintype (FeldmanZigzagChoices t) := by\n  classical\n  unfold FeldmanZigzagChoices\n  infer_instance\n\ndef feldmanZigzagClassIndex {t : Nat} (i : Fin (3 * t - 3)) : Nat := i.val + 2\n\ndef feldmanZigzagImbalance {t : Nat} (c : FeldmanZigzagChoices t) (v : ZMod (3 * t)) : Int :=\n  ∑ i,\n    let e := feldmanZigzagFormPair (3 * t) (feldmanZigzagClassIndex i) (c.1 i)\n    (if e.1 = v then 1 else 0) - (if e.2 = v then 1 else 0)\n\ndef FeldmanZigzagBalanced {t : Nat} (c : FeldmanZigzagChoices t) : Prop :=\n  ∀ v : ZMod (3 * t), v ≠ 0 → feldmanZigzagImbalance c v = 0\n\nnoncomputable instance {t : Nat} (c : FeldmanZigzagChoices t) :\n    Decidable (FeldmanZigzagBalanced c) :=\n  Classical.propDecidable _\n\nnoncomputable def feldmanZigzagCount (t : Nat) : Nat := by\n  classical\n  exact ((Finset.univ : Finset (FeldmanZigzagChoices t)).filter\n    fun c => FeldmanZigzagBalanced c).card\n\n/-- Feldman, arXiv:2609.26114v1, Conjecture 9.3, with the initial value a(2) = 4. -/\ndef wishpool_target_prop : Prop :=\n  feldmanZigzagCount 2 = 4 ∧\n    (∀ r : Nat, 2 ≤ r → feldmanZigzagCount (2 * r) = 4 * feldmanZigzagCount (2 * r - 1)) ∧\n    (∀ r : Nat, 1 ≤ r → (2 * r) * feldmanZigzagCount (2 * r + 1) =\n      6 * (2 * r - 1) * feldmanZigzagCount (2 * r))\n",
+    "state": "preparing",
+    "target_digest": "3057833a166bf00a44982c6c52c97a899ba7fda7f204567d0a750a3c552b9546"
+  },
+  "target_id": "proposition"
+}
