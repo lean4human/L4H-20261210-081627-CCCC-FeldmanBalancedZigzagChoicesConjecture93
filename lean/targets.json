@@ -24,6 +24,30 @@
           "value": "这些递推式确定每个适用等分律下的平衡锯齿形选择函数数量，并给出猜想 9.2 所述的极限增长倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial value handles t = 2 separately. The even recurrence starts at r = 2 and compares t = 4 and t = 3. The odd recurrence starts at r = 1 and compares t = 3 and t = 2.",
+        "correspondence": {
+          "conclusion": "The three conjuncts give the computed initial value and both conjectured equalities. The odd equality uses cross-multiplication by the positive factor 2r.",
+          "correspondence": "The same finite labelled count appears at each argument. The bounds r ≥ 2 in the even law and r ≥ 1 in the odd law are precisely the bounds keeping both arguments in t ≥ 2.",
+          "definitions": "Equation (2) supplies the six labelled ordered pairs, the top of p. 10 selects II through V at k = 2, and Definition 5.1 supplies degree balance. The Lean cardinal filters the corresponding finite labelled function space.",
+          "hypotheses": "The setting is n = 3t ≥ 6 and one label at every k from 2 through n−2. The chromatic class uses II, III, IV or V and the filter requires degree equality at every nonzero residue.",
+          "reviewer": "site-review-ksM08C8ms4hHU2aSAB_0mfs0NmVZExGz5eQugJoi8X4",
+          "scope": "The proposition covers the balance-only recurrence task from Open Problem 13.1. Feldman states the 9.2 limit as a consequence and also asks for a separate closed-form census of labelled scalar and zigzag cycles.",
+          "source_statement": "Feldman’s Conjecture 9.3 on p. 16 states the even and odd recurrences for the balanced zigzag choice count with t = n/3. The adjacent data give a(2) = 4 and Open Problem 13.1 requests a proof."
+        },
+        "dependencies": "The target uses Mathlib for finite types, finset sums and residue arithmetic. The pinned TrureTuring theorem provides a separately attributable proof of the complete target.",
+        "domains": "The temperament and recurrence indices use Nat within the source’s admissible integer ranges, the edge endpoints use ZMod (3*t), and the imbalance sum takes values in Int.",
+        "evidence": {
+          "audit_sha256": "99eacb3c6dba0382fc142af1994f98b841a0a7c76c3175050557373c17fe2891",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b18186ec78af2ccb3c358019c64c444681add5c350bd43bd9c13a64f089a2e95"
+        },
+        "nonvacuity": "At t = 2 the class index set has three elements, the four chromatic labels are admissible and the paper gives a positive initial count. Both recurrence guards admit their first stated indices.",
+        "preparer": "site-publication-8a701e42b35602b4dc3b84b984651704b623e35a",
+        "reviewer": "site-review-ksM08C8ms4hHU2aSAB_0mfs0NmVZExGz5eQugJoi8X4",
+        "source_sha256": "2516e837f8e971a0cb27790672e36210b5d7ecf0da8ad0f289db7a833c674e95",
+        "target_digest": "3057833a166bf00a44982c6c52c97a899ba7fda7f204567d0a750a3c552b9546"
+      },
       "source": {
         "authors": [
           "David Victor Feldman"
@@ -34,7 +58,7 @@
         "revision": "8a701e42b35602b4dc3b84b984651704b623e35a",
         "sha256": "2516e837f8e971a0cb27790672e36210b5d7ecf0da8ad0f289db7a833c674e95"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3057833a166bf00a44982c6c52c97a899ba7fda7f204567d0a750a3c552b9546"
     }
   }
